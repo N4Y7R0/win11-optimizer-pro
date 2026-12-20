@@ -1,5 +1,3 @@
-<img width="912" height="742" alt="{0C3199A8-01AB-445A-B8E0-88FB6A2D356A}" src="https://github.com/user-attachments/assets/52561088-bcb9-4f76-b75c-4cf17f2107ce" />
-
 # Win11 Cleaner & Optimizer Pro v2.0
 
 ![Windows 11](https://shields.io)
@@ -9,8 +7,7 @@
 
 Лёгкая open-source утилита на Python с современным графическим интерфейсом (`CustomTkinter`) для глубокой очистки мусора, безопасной настройки, управления автозагрузкой и диагностики Windows 11.
 
-<!-- ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ НА СКРИНШОТ ИЗ СТАРОГО README -->
-![Win11 Cleaner & Optimizer Pro](ССЫЛКА_НА_ВАШ_СКРИНШОТ)
+![Win11 Cleaner & Optimizer Pro] <img width="912" height="742" alt="{0C3199A8-01AB-445A-B8E0-88FB6A2D356A}" src="https://github.com/user-attachments/assets/52561088-bcb9-4f76-b75c-4cf17f2107ce" />
 
 ---
 
