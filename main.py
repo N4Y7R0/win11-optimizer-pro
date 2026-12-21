@@ -14,7 +14,9 @@ from tkinter import filedialog, messagebox
 import psutil
 import customtkinter as ctk
 
-CONFIG_FILE = "config.json"
+APP_DATA_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "Win11OptimizerPro")
+os.makedirs(APP_DATA_DIR, exist_ok=True)
+CONFIG_FILE = os.path.join(APP_DATA_DIR, "config.json")
 
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
