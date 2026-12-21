@@ -921,12 +921,12 @@ Write-Output $removed
                 self.set_progress(1.0, "Точка восстановления создана")
                 self.log("✔ Точка восстановления успешно создана!")
             else:
-                
-        ps_script = f'''
-$shell = New-Object -ComObject WScript.Shell
-$removed = 0
-Get-ChildItem -Path "{desktop}" -Filter *.lnk | ForEach-Object {{
-    $target = $shell.CreateShortcut($_.FullName).TargetPath
+                self.set_progress(0.0, "Ошибка создания точки восстановления")
+                self.log(f"❌ Ошибка создания точки восстановления (проверьте права Администратора и защиту диска C:).\n{res.stderr.strip()}")
+        except Exception as e:
+            self.set_progress(0.0, "Ошибка PowerShell")
+            self.log(f"❌ Ошибка PowerShell: {e}")
+
     if ($target -and -not (Test-Path $target)) {{
         Remove-Item $_.FullName -Force
         $removed++
