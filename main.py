@@ -921,6 +921,7 @@ Write-Output $removed
                 self.set_progress(1.0, "Точка восстановления создана")
                 self.log("✔ Точка восстановления успешно создана!")
             else:
+                
         ps_script = f'''
 $shell = New-Object -ComObject WScript.Shell
 $removed = 0
