@@ -50,7 +50,7 @@ class Win11OptimizerPro(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("Win11 Cleaner & Optimizer Pro v2.1")
+        self.title("Win11 Cleaner & Optimizer Pro v2.3")
         self.geometry("920x760")
         self.minsize(880, 710)
 
