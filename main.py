@@ -927,15 +927,25 @@ Write-Output $removed
             self.set_progress(0.0, "Ошибка PowerShell")
             self.log(f"❌ Ошибка PowerShell: {e}")
 
-    if ($target -and -not (Test-Path $target)) {{
-        Remove-Item $_.FullName -Force
-        $removed++
-    }}
-}}
-Write-Output $removed
-'''
-        res = subprocess.run(["powershell", "-Command", ps_script], capture_output=True, text=True)
-        count = res.stdout.strip() or "0"
-        self.set_progress(1.0, f"Удалено битых ярлыков: {count}")
-        self.log(f"\n🔗 Проверка Рабочего стола завершена. Удалено битых ярлыков: {count}")
+    def create_log_area(self):
+        log_header = ctk.CTkFrame(self, fg_color="transparent")
+        log_header.pack(fill="x", padx=15, pady=(2, 0))
+        ctk.CTkLabel(log_header, text="Журнал операций:", font=ctk.CTkFont(size=13, weight="bold")).pack(side="left")
+        ctk.CTkButton(log_header, text="Очистить лог", width=100, height=24, fg_color="gray30", command=lambda: self.log_box.delete("1.0", "end")).pack(side="right")
 
+        self.log_box = ctk.CTkTextbox(self, height=135, font=ctk.CTkFont(family="Consolas", size=12))
+        self.log_box.pack(fill="both", expand=False, padx=15, pady=(4, 12))
+
+    def log(self, message):
+        self.log_box.insert("end", message + "\n")
+        self.log_box.see("end")
+
+if __name__ == "__main__":
+    if not is_admin():
+        ctypes.windll.shell32.ShellExecuteW(
+            None, "runas", sys.executable, f'"{os.path.abspath(__file__)}"', None, 1
+        )
+        sys.exit(0)
+
+    app = Win11OptimizerPro()
+    app.mainloop()
