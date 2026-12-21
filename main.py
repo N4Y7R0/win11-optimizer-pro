@@ -895,7 +895,7 @@ Write-Output $removed
 
     def generate_battery_report(self):
         self.set_progress(0.5, "Создание отчёта о батарее...")
-        report_path = os.path.abspath("battery-report.html")
+        report_path = os.path.join(APP_DATA_DIR, "battery-report.html")
         subprocess.run(["powercfg", "/batteryreport", "/output", report_path], capture_output=True, text=True)
         if os.path.exists(report_path):
             self.set_progress(1.0, "Отчёт о батарее готов")
