@@ -46,6 +46,11 @@ def get_dir_size(path):
                 pass
     return total
 
+def resource_path(relative_path):
+    """Возвращает путь к файлу как при запуске из .py, так и внутри одного .exe."""
+    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base_path, relative_path)
+
 class Win11OptimizerPro(ctk.CTk):
     def __init__(self):
         super().__init__()
