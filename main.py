@@ -857,9 +857,9 @@ Write-Output $removed
         for title, desc, cmd in sys_tools:
             row = ctk.CTkFrame(box)
             row.pack(fill="x", pady=5)
-            ctk.CTkLabel(row, text=title, font=ctk.CTkFont(size=14, weight="bold"), width=280, anchor="w").pack(side="left", padx=12, pady=10)
-            ctk.CTkLabel(row, text=desc, text_color="gray", anchor="w").pack(side="left", fill="x", expand=True, padx=5)
+            ctk.CTkLabel(row, text=title, font=ctk.CTkFont(size=14, weight="bold"), width=290, anchor="w").pack(side="left", padx=(12, 6), pady=10)
             ctk.CTkButton(row, text="Выполнить", width=110, command=cmd).pack(side="right", padx=12)
+            ctk.CTkLabel(row, text=desc, text_color="gray", anchor="w", justify="left", wraplength=350).pack(side="left", fill="x", expand=True, padx=5)
 
     def run_cmd_live(self, cmd_list, title):
         """Запуск DISM / SFC с живым перехватом процентов выполнения в реальном времени."""
