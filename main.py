@@ -59,6 +59,10 @@ class Win11OptimizerPro(ctk.CTk):
         self.geometry("920x760")
         self.minsize(880, 710)
 
+        icon_file = resource_path("cleaner_icon.ico")
+        if os.path.exists(icon_file):
+            self.after(200, lambda: self.iconbitmap(icon_file))
+
         self.config_data = self.load_config()
         ctk.set_appearance_mode(self.config_data.get("theme", "Dark"))
 
