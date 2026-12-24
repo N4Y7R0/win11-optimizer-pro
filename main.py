@@ -508,56 +508,83 @@ class Win11OptimizerPro(ctk.CTk):
         self.save_config()
         self.set_progress(0.2, "Применение твиков реестра...")
         self.log("\n--- Применение твиков Windows 11 ---")
-        try:
-            if self.tweak_vars["classic_menu"].get():
+
+        if self.tweak_vars["classic_menu"].get():
+            try:
                 self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32", "", "", winreg.REG_SZ)
                 self.log("✔ Классическое контекстное меню включено.")
+            except Exception as e:
+                self.log(f"❌ Ошибка классического меню: {e}")
 
-            if self.tweak_vars["telemetry"].get():
+        if self.tweak_vars["telemetry"].get():
+            try:
                 self.set_reg(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Policies\Microsoft\Windows\DataCollection", "AllowTelemetry", 0)
                 self.log("✔ Телеметрия отключена.")
+            except Exception as e:
+                self.log(f"❌ Ошибка отключения телеметрии: {e}")
 
-            if self.tweak_vars["ads"].get():
+        if self.tweak_vars["ads"].get():
+            try:
                 for v in ["SubscribedContent-338388Enabled", "SubscribedContent-338389Enabled", "SystemPaneSuggestionsEnabled"]:
                     self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager", v, 0)
                 self.log("✔ Реклама в меню «Пуск» отключена.")
+            except Exception as e:
+                self.log(f"❌ Ошибка отключения рекламы: {e}")
 
-            if self.tweak_vars["copilot_widgets"].get():
-                self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarDa", 0)
-                self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ShowCopilotButton", 0)
-                self.log("✔ Copilot и Виджеты скрыты с панели задач.")
+        if self.tweak_vars["copilot_widgets"].get():
+            try:
+                self.set_reg(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Policies\Microsoft\Dsh", "AllowNewsAndInterests", 0)
+                self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot", 1)
+                self.log("✔ Copilot и Виджеты отключены через политики.")
+            except Exception as e:
+                self.log(f"❌ Ошибка отключения Copilot/Виджетов: {e}")
 
-            if self.tweak_vars["bing_search"].get():
+        if self.tweak_vars["bing_search"].get():
+            try:
                 self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Policies\Microsoft\Windows\Explorer", "DisableSearchBoxSuggestions", 1)
                 self.log("✔ Веб-поиск Bing в меню «Пуск» отключён.")
+            except Exception as e:
+                self.log(f"❌ Ошибка отключения Bing: {e}")
 
-            self.set_progress(0.65, "Применение параметров системы...")
+        self.set_progress(0.65, "Применение параметров системы...")
 
-            if self.tweak_vars["game_mode"].get():
+        if self.tweak_vars["game_mode"].get():
+            try:
                 self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\GameBar", "AutoGameModeEnabled", 1)
                 self.log("✔ Игровой режим активирован.")
+            except Exception as e:
+                self.log(f"❌ Ошибка Игрового режима: {e}")
 
-            if self.tweak_vars["sticky_keys"].get():
+        if self.tweak_vars["sticky_keys"].get():
+            try:
                 self.set_reg(winreg.HKEY_CURRENT_USER, r"Control Panel\Accessibility\StickyKeys", "Flags", "506", winreg.REG_SZ)
                 self.log("✔ Залипание клавиш отключено.")
+            except Exception as e:
+                self.log(f"❌ Ошибка настройки залипания клавиш: {e}")
 
-            if self.tweak_vars["show_ext"].get():
+        if self.tweak_vars["show_ext"].get():
+            try:
                 self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "HideFileExt", 0)
                 self.log("✔ Отображение расширений файлов включено.")
-            
-            if self.tweak_vars["power_high"].get():
+            except Exception as e:
+                self.log(f"❌ Ошибка показа расширений: {e}")
+
+        if self.tweak_vars["power_high"].get():
+            try:
                 subprocess.run(["powercfg", "/setactive", "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"], check=False)
                 self.log("✔ Включена схема «Высокая производительность».")
+            except Exception as e:
+                self.log(f"❌ Ошибка схемы питания: {e}")
 
-            if self.tweak_vars["disable_hiber"].get():
+        if self.tweak_vars["disable_hiber"].get():
+            try:
                 subprocess.run(["powercfg", "-h", "off"], check=False)
                 self.log("✔ Гибернация отключена (файл hiberfil.sys удалён).")
+            except Exception as e:
+                self.log(f"❌ Ошибка отключения гибернации: {e}")
 
-            self.set_progress(1.0, "Твики успешно применены")
-            self.log("💡 Совет: нажмите «Перезапустить Проводник», чтобы изменения меню вступили в силу.")
-        except Exception as e:
-            self.set_progress(0.0, "Ошибка применения твиков")
-            self.log(f"❌ Ошибка при применении твиков: {e}")
+        self.set_progress(1.0, "Применение твиков завершено")
+        self.log("💡 Совет: нажмите «Перезапустить Проводник», чтобы изменения меню вступили в силу.")
 
     def revert_tweaks(self):
         self.set_progress(0.3, "Откат твиков Windows 11...")
@@ -565,8 +592,8 @@ class Win11OptimizerPro(ctk.CTk):
         try:
             self.del_reg_key(winreg.HKEY_CURRENT_USER, r"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32")
             self.del_reg_key(winreg.HKEY_CURRENT_USER, r"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}")
-            self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarDa", 1)
-            self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "ShowCopilotButton", 1)
+            self.set_reg(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Policies\Microsoft\Dsh", "AllowNewsAndInterests", 1)
+            self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot", 0)
             self.set_reg(winreg.HKEY_CURRENT_USER, r"Software\Policies\Microsoft\Windows\Explorer", "DisableSearchBoxSuggestions", 0)
             self.set_reg(winreg.HKEY_CURRENT_USER, r"Control Panel\Accessibility\StickyKeys", "Flags", "510", winreg.REG_SZ)
             subprocess.run(["powercfg", "-h", "on"], check=False)
