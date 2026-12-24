@@ -236,6 +236,7 @@ class Win11OptimizerPro(ctk.CTk):
             "recycle": ctk.BooleanVar(value=saved.get("recycle", False)),
             "browsers": ctk.BooleanVar(value=saved.get("browsers", True)),
             "gpu_games": ctk.BooleanVar(value=saved.get("gpu_games", True)),
+            "gpu_drivers": ctk.BooleanVar(value=saved.get("gpu_drivers", True)),
             "dns": ctk.BooleanVar(value=saved.get("dns", True)),
             "dism_clean": ctk.BooleanVar(value=saved.get("dism_clean", False)),
         }
@@ -265,6 +266,7 @@ class Win11OptimizerPro(ctk.CTk):
         items_right = [
             ("browsers", "Кэш браузеров (Chrome, Edge, Яндекс, Brave, Opera)"),
             ("gpu_games", "Кэш шейдеров NVIDIA/AMD, Steam, Epic Games и Discord"),
+            ("gpu_drivers", "Старые установщики драйверов (C:\\NVIDIA, C:\\AMD, Intel)"),
             ("dns", "Сброс DNS-кэша (ipconfig /flushdns)"),
             ("dism_clean", "Очистка старых компонентов WinSxS (DISM — долго)"),
         ]
@@ -321,6 +323,12 @@ class Win11OptimizerPro(ctk.CTk):
                 os.path.join(local, r"EpicGamesLauncher\Saved\webcache"),
                 r"C:\Program Files (x86)\Steam\appcache\httpcache",
             ],     
+            "gpu_drivers": [
+                r"C:\NVIDIA",
+                r"C:\ProgramData\NVIDIA Corporation\Downloader",
+                r"C:\AMD",
+                r"C:\ProgramData\Intel\DSA\Downloads",
+            ],
         }
         
     def run_cleanup(self, dry_run=False):
