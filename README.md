@@ -4,7 +4,7 @@
 
 Лёгкая open-source утилита на Python с современным графическим интерфейсом (`CustomTkinter`) для глубокой очистки мусора, безопасной настройки, управления автозагрузкой и диагностики Windows 11.
 
-<img width="911" height="787" alt="{6184C45A-A3EB-4956-80BF-7EAF2756AF68}" src="https://github.com/user-attachments/assets/9dbd9bb6-65f8-4e93-bd24-7c9b3a2cc0d2" />
+<img width="913" height="791" alt="{75D61048-8E14-4298-A6A8-F089294811BD}" src="https://github.com/user-attachments/assets/743437bc-fc0b-4b0d-85fb-e3d4ac6ef2fc" />
 
 ---
 
