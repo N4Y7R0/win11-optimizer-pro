@@ -583,16 +583,16 @@ class Win11OptimizerPro(ctk.CTk):
             ("📁 Удалить пустые папки", "Рекурсивно удаляет все пустые подпапки в выбранной директории.", self.tool_empty_folders),
             ("👯 Найти и удалить дубликаты", "Ищет полные копии файлов по SHA-256 хешу и удаляет дубли.", lambda: threading.Thread(target=self.tool_duplicates, daemon=True).start()),
             ("🐘 Топ-15 самых больших файлов", "Показывает 15 самых тяжёлых файлов в выбранной папке или на диске.", lambda: threading.Thread(target=self.tool_largest_files, daemon=True).start()),
-            ("🗂️ Разобрать папку «Загрузки»", "Сортирует файлы в Downloads по подпапкам (Архивы, Видео, Установщики и т.д.).", self.tool_sort_downloads),
+            ("📦 Разобрать папку «Загрузки»", "Сортирует файлы в Downloads по подпапкам (Архивы, Видео, Установщики).", self.tool_sort_downloads),
             ("🔗 Удалить сломанные ярлыки", "Проверяет Рабочий стол и удаляет .lnk ярлыки, ведущие в никуда.", self.tool_broken_shortcuts),
         ]
 
         for title, desc, cmd in tools:
             row = ctk.CTkFrame(grid)
             row.pack(fill="x", pady=4)
-            ctk.CTkLabel(row, text=title, font=ctk.CTkFont(size=14, weight="bold"), width=230, anchor="w").pack(side="left", padx=12, pady=9)
-            ctk.CTkLabel(row, text=desc, text_color="gray", anchor="w").pack(side="left", fill="x", expand=True, padx=5)
+            ctk.CTkLabel(row, text=title, font=ctk.CTkFont(size=14, weight="bold"), width=250, anchor="w").pack(side="left", padx=(12, 6), pady=9)
             ctk.CTkButton(row, text="Запустить", width=110, command=cmd).pack(side="right", padx=12)
+            ctk.CTkLabel(row, text=desc, text_color="gray", anchor="w", justify="left", wraplength=380).pack(side="left", fill="x", expand=True, padx=5)
 
     def is_protected_dir(self, path):
         norm = os.path.normpath(path).lower()
